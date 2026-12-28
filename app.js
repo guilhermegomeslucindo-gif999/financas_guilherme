@@ -20,7 +20,7 @@ function cents(s){s=String(s).replace(/[^\d.,]/g,'').replace(/[.,]+$/,'');if(!s)
  const n=Math.round(parseFloat(s)*100);return n>0&&n<1e11?n:0}
 
 /* estado */
-let cfg={},rows=new Map(),ready=false,view='inicio',sb=null,me=null,making=false;
+let cfg={},rows=new Map(),ready=false,view='inicio',cod='',making=false;
 const dr={k:'out',g:'',b:''}, per={m:'mes',r:today(),a:add(today(),-30),b:today()}, fl={k:'',g:'',n:150};
 let ser='out',pick=null;
 const tags=()=>{const c=cfg.tags||{},o=DEF.map(([id,n,i])=>({id,n,i,...(c[id]||{})}));for(const id in c)if(c[id]&&!DEF.some(d=>d[0]===id))o.push({id,i:'tag',...c[id]});return o};
@@ -39,18 +39,20 @@ const wk=s=>add(s,-((dt(s).getDay()+6)%7)), mo=s=>s.slice(0,8)+'01', moEnd=s=>{c
 /* gravação: cada registro, tag, caixinha e ajuste é uma linha da tabela "financas" no Supabase */
 let q=Promise.resolve(),ver=0;
 function rebuild(){const c={tags:{},boxes:{}};for(const [id,r] of rows){if(r.tipo==='tag')c.tags[id.slice(4)]=r.dados;if(r.tipo==='caixinha')c.boxes[id.slice(4)]=r.dados;if(r.tipo==='ajuste')c[id.slice(4)]=r.dados.v}cfg=c;memoT=null}
-async function send(set,del){if(!sb||!me||!ready)throw{code:'offline'};
- const T=()=>sb.from('financas'),sig=()=>AbortSignal.timeout(15000),owner=me;
- if(set.length){const {error}=await T().upsert(set.map(([id,tipo,dados])=>({user_id:owner,id,tipo,dados})),{onConflict:'user_id,id'}).abortSignal(sig());if(error)throw error}
- if(del.length){const {error}=await T().delete().eq('user_id',owner).in('id',del).abortSignal(sig());if(error)throw error}
- if(me!==owner)return;for(const [id,tipo,dados] of set)rows.set(id,{tipo,dados});for(const id of del)rows.delete(id);rebuild();draw();drawForm()}
+class Trava extends Error{constructor(s){super();this.espera=s;this.code='trava'}}
+async function rpc(fn,corpo,codigo=cod){const c=window.FINANCAS;
+ const r=await fetch(c.url+'/rest/v1/rpc/'+fn,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json',apikey:c.chave},body:JSON.stringify({p_codigo:codigo,...corpo}),signal:AbortSignal.timeout(15000)});
+ if(!r.ok)throw new Error('http '+r.status);const d=await r.json();if(!d.ok)throw new Trava(d.espera||0);return d}
+async function send(set,del){if(!cod||!ready)throw{code:'offline'};
+ await rpc('financas_gravar',{p_linhas:set.map(([id,tipo,dados])=>({id,tipo,dados})),p_apagar:del});
+ for(const [id,tipo,dados] of set)rows.set(id,{tipo,dados});for(const id of del)rows.delete(id);rebuild();draw();drawForm()}
 function write(set,del=[]){const p=q.then(async()=>{ver++;try{await send(set,del)}finally{ver++}});q=p.catch(()=>{});return p}
 const putTx=(id,t)=>write([[id,'registro',t]]);
 const delTx=id=>write([],[id]);
 function putCfg(o){const set=[],del=[];for(const [k,pre,tipo] of [['tags','tag:','tag'],['boxes','box:','caixinha']])for(const [id,v] of Object.entries(o[k]||{}))v?set.push([pre+id,tipo,v]):del.push(pre+id);
  for(const k of ['open','lim'])if(k in o)set.push(['cfg:'+k,'ajuste',{v:o[k]}]);return write(set,del)}
 const strip=t=>({k:t.k,v:t.v,d:t.d,c:t.c||Date.now(),g:t.g||'',n:t.n||'',b:t.b||'',x:!!t.x});
-const fail=e=>e?.code==='offline'?'Ainda sem conexão com os seus dados. Tente de novo em instantes.':'Não consegui salvar. Confira a internet e tente de novo.';
+const fail=e=>e?.code==='trava'?'O código não foi aceito. Feche e abra o painel de novo.':e?.code==='offline'?'Ainda sem conexão com os seus dados. Tente de novo em instantes.':'Não consegui salvar. Confira a internet e tente de novo.';
 let tt;function toast(m,undo){const t=$('toast'),b=t.lastElementChild;t.firstElementChild.textContent=m;b.hidden=!undo;b.onclick=async()=>{t.hidden=true;try{await undo()}catch(e){toast(fail(e))}};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?7000:4500)}
 
 /* anotar */
@@ -186,10 +188,10 @@ function drawSet(){$('v-ajustes').innerHTML=`<div class="panel"><h2>Saldo dispon
 <div class="panel"><h2>Limite de gastos do mês</h2><p class="mut">${cfg.lim?'Hoje o limite é '+R(cfg.lim)+'.':'Com um limite, o início mostra quanto ainda dá para gastar por dia.'}</p><button class="btn" data-s="lim">${cfg.lim?'Mudar limite':'Definir limite'}</button></div>
 <div class="panel"><h2>Tags</h2><ul>${tags().map(t=>`<li><button data-t="${esc(t.id)}">${ic(t.i)}<span>${esc(t.n)}</span><span class="mut">${t.off?'Escondida':t.lim?R(t.lim)+' por mês':'Editar'}</span></button></li>`).join('')}</ul><button class="btn" data-s="tag">${ic('plus')}Nova tag</button></div>
 <div class="panel" id="exp"><h2>Seus dados</h2><p class="mut">Baixe todos os registros numa planilha CSV, que abre no Excel e no Google Sheets.</p><button class="btn" data-s="csv">Baixar planilha</button></div>
-<div class="panel"><h2>Conta</h2><p class="mut" style="overflow-wrap:anywhere">${esc(mail)}</p><button class="btn gh" data-s="sair">Sair deste aparelho</button></div>`}
-let mail='';
+<div class="panel"><h2>Bloqueio</h2><p class="mut">O painel pede o código sempre que você abre ou volta depois de 5 minutos.</p><button class="btn gh" data-s="sair">Bloquear agora</button></div>`}
+
 $('v-ajustes').onclick=async e=>{const t=e.target.closest('[data-t]'),s=e.target.closest('[data-s]')?.dataset.s;if(t)return tagDlg(tags().find(x=>x.id===t.dataset.t));
- if(s==='open')openDlg();if(s==='lim')limDlg();if(s==='tag')tagDlg();if(s==='sair')sb.auth.signOut({scope:'local'});
+ if(s==='open')openDlg();if(s==='lim')limDlg();if(s==='tag')tagDlg();if(s==='sair')trancar();
  if(s==='csv'){const K={out:'Gasto',in:'Ganho',save:'Guardado',draw:'Retirado'},c=v=>{v=String(v??'');return '"'+(/^[=+\-@]/.test(v)?"'"+v:v).replace(/"/g,'""')+'"'};
   const data='\ufeffData;Tipo;Valor;Tag ou caixinha;Detalhe\r\n'+txs().map(t=>[t.d.split('-').reverse().join('/'),K[t.k],(t.v/100).toFixed(2).replace('.',','),c(t.b?boxes().find(b=>b.id===t.b)?.n:t.g?tag(t.g).n:''),c(t.n)].join(';')).join('\r\n');
   const u=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=`financas-${today()}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}};
@@ -241,22 +243,25 @@ let day0=today();document.addEventListener('visibilitychange',()=>{if(!document.
 
 /* dados: tudo mora no Supabase, então fechar a página ou trocar de aparelho não perde nada */
 const note=m=>{$('note').textContent=m||'';$('note').hidden=!m};
-let busy=false;
-async function load(){if(!me||busy)return;busy=true;const owner=me,v0=ver;
- try{const all=new Map();for(let i=0;;i+=1000){const {data,error}=await sb.from('financas').select('id,tipo,dados').order('id').range(i,i+999).abortSignal(AbortSignal.timeout(15000));if(error)throw error;for(const r of data)all.set(r.id,r);if(data.length<1000)break}
-  if(me===owner){note('');if(v0===ver||!ready){rows=all;ready=true;rebuild();draw();if(document.activeElement?.id!=='nt')drawForm()}}
- }catch(e){if(me===owner)note(/PGRST205|42P01/.test(e?.code)?'Falta criar a tabela no Supabase. Rode o arquivo supabase.sql no SQL Editor.':ready?'Sem conexão. Estes dados podem estar desatualizados.':'Não consegui carregar seus dados. Confira a internet, o painel tenta de novo sozinho.')}
+let busy=false,saiu=0;
+function guardar(linhas){rows=new Map(linhas.map(r=>[r.id,r]));ready=true;rebuild();draw();if(document.activeElement?.id!=='nt')drawForm()}
+async function load(){if(!cod||busy)return;busy=true;const v0=ver,c=cod;
+ try{const d=await rpc('financas_ler',{});if(c===cod){note('');if(v0===ver)guardar(d.linhas)}}
+ catch(e){if(c===cod){if(e.code==='trava')trancar(e);else note('Sem conexão. Estes dados podem estar desatualizados.')}}
  busy=false}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});addEventListener('online',load);
+/* o código fica só na memória da página: fechou, pede de novo */
+const tempo=s=>s>=5400?`${Math.ceil(s/3600)} horas`:s>90?`${Math.ceil(s/60)} minutos`:'1 minuto';
+function aviso(m){$('lerr').textContent=m||'';$('lerr').hidden=!m}
+function trancar(e){cod='';rows=new Map();ready=false;rebuild();if(D.open)D.close();$('toast').hidden=true;draw();document.body.classList.add('fora');$('login').hidden=false;$('cod').value='';aviso(e?.espera?`Muitas tentativas erradas. Tente de novo em ${tempo(e.espera)}.`:'');$('cod').focus()}
+let abrindo=false;
+async function abrir(){const v=$('cod').value.replace(/\D/g,'');if(v.length!==3||abrindo)return;abrindo=true;aviso('Abrindo…');
+ try{const d=await rpc('financas_ler',{},v);cod=v;aviso('');$('cod').value='';$('cod').blur();document.body.classList.remove('fora');$('login').hidden=true;note('');guardar(d.linhas)}
+ catch(e){$('cod').value='';aviso(e.code!=='trava'?'Não consegui abrir. Confira a internet e tente de novo.':e.espera?`Muitas tentativas erradas. Tente de novo em ${tempo(e.espera)}.`:'Código errado. Tente de novo.');$('cod').focus()}
+ abrindo=false}
+$('cod').oninput=()=>{$('cod').value=$('cod').value.replace(/\D/g,'').slice(0,3);if($('cod').value.length===3)abrir()};
+$('entrar').onsubmit=e=>{e.preventDefault();$('cod').value.length===3?abrir():aviso('Digite os 3 números.')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){saiu=Date.now();return}if(cod&&saiu&&Date.now()-saiu>3e5)trancar();else load()});
+addEventListener('pageshow',e=>{if(e.persisted&&cod)trancar()});addEventListener('online',load);
 setInterval(()=>{if(!document.hidden)load()},30000);
-function screen(on){document.body.classList.toggle('fora',!on);$('login').hidden=on}
-function user(u){const id=u?.id||null;if(id===me&&(id||!$('login').hidden))return;me=id;mail=u?.email||'';rows=new Map();ready=false;rebuild();if(D.open)D.close();screen(!!id);draw();drawForm();if(id)load()}
-$('entrar').onsubmit=async e=>{e.preventDefault();const E=$('lerr'),b=$('lgo');E.hidden=true;b.disabled=true;b.textContent='Entrando…';
- let m='';try{const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('senha').value});if(error)m=error.code==='invalid_credentials'?'E-mail ou senha errados.':error.code==='email_not_confirmed'?'Este e-mail ainda não foi confirmado no Supabase.':'Não consegui entrar. Confira a internet e tente de novo.';else $('senha').value=''}catch{m='Não consegui entrar. Confira a internet e tente de novo.'}
- if(m){E.textContent=m;E.hidden=false}b.disabled=false;b.textContent='Entrar'};
-{const h=location.hash.slice(1);if(V.includes(h))view=h;
- const c=window.FINANCAS||{};
- if(!/^https:\/\/[^/]+/.test(c.url||'')||!c.chave){screen(false);$('entrar').hidden=true;$('falta').hidden=false}
- else{sb=supabase.createClient(c.url.trim().replace(/\/(rest\/v1\/?)?$/,''),c.chave.trim());screen(false);
-  sb.auth.onAuthStateChange((_,s)=>setTimeout(()=>user(s?.user),0))}}
+{const h=location.hash.slice(1);if(V.includes(h))view=h;draw();drawForm();$('login').hidden=false;$('cod').focus()}
 }

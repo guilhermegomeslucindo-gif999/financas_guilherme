@@ -125,3 +125,4 @@ body.fora nav,body.fora main{display:none}
 #login input{background:#fff;border-color:#fff;color:#0a0a0a;color-scheme:light}#lerr{font-weight:750}
 #modes button{flex:1 1 auto;padding:0 6px;font-size:14px}#ser button{padding:0 12px}
 @media(min-width:760px){#modes button{flex:1;font-size:15px}}
+#login #cod{height:92px;font-size:60px;text-align:center;letter-spacing:.3em;padding-left:.3em}

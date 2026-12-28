@@ -16,14 +16,11 @@
 </head>
 <body class="fora">
 <section id="login" hidden>
- <form class="orange" id="entrar">
+ <form class="orange" id="entrar" autocomplete="off" novalidate>
   <h1>Suas finanças</h1>
-  <label><span>E-mail</span><input id="email" type="email" autocomplete="username" required></label>
-  <label><span>Senha</span><input id="senha" type="password" autocomplete="current-password" required></label>
+  <label><span>Digite seu código</span><input id="cod" class="num" type="password" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="lerr"></label>
   <p id="lerr" role="alert" hidden></p>
-  <button class="go" id="lgo" style="position:static">Entrar</button>
  </form>
- <div class="orange" id="falta" hidden><h1>Falta conectar o banco</h1><p>Abra o arquivo config.js, cole a URL e a chave pública do seu projeto no Supabase e publique de novo. O README mostra onde achar cada uma.</p></div>
 </section>
 
 
@@ -76,7 +73,6 @@
 <div id="toast" role="status" hidden><span></span><button class="lnk">Desfazer</button></div>
 
 <script src="config.js"></script>
-<script src="vendor/supabase.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
