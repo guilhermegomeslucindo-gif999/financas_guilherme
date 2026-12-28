@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Finanças do Guilherme</title>
+<meta name="description" content="Controle de gastos, ganhos e caixinhas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-title" content="Finanças">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="fora">
+<section id="login" hidden>
+ <form class="orange" id="entrar">
+  <h1>Suas finanças</h1>
+  <label><span>E-mail</span><input id="email" type="email" autocomplete="username" required></label>
+  <label><span>Senha</span><input id="senha" type="password" autocomplete="current-password" required></label>
+  <p id="lerr" role="alert" hidden></p>
+  <button class="go" id="lgo" style="position:static">Entrar</button>
+ </form>
+ <div class="orange" id="falta" hidden><h1>Falta conectar o banco</h1><p>Abra o arquivo config.js, cole a URL e a chave pública do seu projeto no Supabase e publique de novo. O README mostra onde achar cada uma.</p></div>
+</section>
+
+
+<nav aria-label="Principal"><div class="brand">Finanças</div></nav>
+<main>
+<header><h1 id="ttl">Oi, Guilherme</h1><div><button id="eye" aria-label="Esconder valores"></button><button id="gear" aria-label="Ajustes"></button></div></header>
+<p id="note" role="status" hidden></p>
+
+<section class="view home" id="v-inicio">
+ <div>
+  <form class="orange ent" id="form" autocomplete="off" novalidate>
+   <div class="seg" id="kinds" role="group" aria-label="Tipo de registro"></div>
+   <label class="amt"><b>R$</b><input id="amt" class="num" inputmode="decimal" placeholder="0" aria-label="Valor em reais" maxlength="14"></label>
+   <div class="chips" id="chips" role="group" aria-label="Tag"></div>
+   <div class="row2"><input id="memo" maxlength="80" aria-label="Detalhe"><select id="day" aria-label="Dia"><option value="0">Hoje</option><option value="1">Ontem</option><option value="2">Outro dia</option></select></div>
+   <input id="odate" type="date" aria-label="Data do registro" hidden style="background:#fff;color:#0a0a0a;color-scheme:light">
+   <p id="err" role="alert" hidden></p>
+   <button class="go" id="go">Pronto</button>
+  </form>
+  <label class="say"><span style="margin:0">Ou fale tudo de uma vez</span><input id="say" maxlength="160" placeholder="gastei 45 no mercado" enterkeyhint="done"></label>
+ </div>
+ <div>
+  <div class="bal" id="bal"></div>
+  <div class="trio" id="trio"></div>
+  <div class="white" id="last"></div>
+ </div>
+</section>
+
+<div id="per" hidden>
+ <div class="seg" id="modes" role="group" aria-label="Período"></div>
+ <div class="step" id="step"><button id="prev" aria-label="Período anterior"></button><span id="plab"></span><button id="next" aria-label="Próximo período"></button></div>
+ <div class="dates" id="dates" hidden><label><span>De</span><input type="date" id="da"></label><label><span>Até</span><input type="date" id="db"></label></div>
+</div>
+<section class="view res" id="v-resumo" hidden>
+ <div><div class="io" id="io"></div><p id="cmp"></p>
+ <div id="graf"><div class="head" style="margin-bottom:14px"><p id="read" aria-live="polite" style="font-weight:650"></p><div class="seg" id="ser" role="group" aria-label="O que mostrar no gráfico" style="flex:none"></div></div><div class="bars" id="bars"></div><div class="axis" id="axis"></div></div></div>
+ <div><div class="white" id="cats"></div><div class="white" id="srcs"></div></div>
+</section>
+
+<section class="view" id="v-extrato" hidden>
+ <div class="flt"><div class="seg" id="fk" role="group" aria-label="Filtrar por tipo"></div><input id="fq" type="search" placeholder="Buscar" aria-label="Buscar no extrato"><select id="fg" aria-label="Filtrar por tag"></select></div>
+ <div class="white" id="list"></div>
+</section>
+
+<section class="view" id="v-caixinhas" hidden></section>
+<section class="view set" id="v-ajustes" hidden></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dh"></dialog>
+<div id="toast" role="status" hidden><span></span><button class="lnk">Desfazer</button></div>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
