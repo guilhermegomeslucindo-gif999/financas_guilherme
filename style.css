@@ -75,7 +75,7 @@ header button{width:44px;display:grid;place-items:center;border-radius:10px}head
 .io button{text-align:left;border-radius:16px;padding:16px;font-weight:700}
 .io .e{background:var(--w);color:var(--k)}.io .s{background:var(--o);color:var(--k)}
 .io .num{display:block;font-size:clamp(23px,7vw,50px);margin-top:8px}
-.io p{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;background:var(--k2);border-radius:16px;padding:16px;font-weight:700}.io p .num{margin:0;font-size:clamp(23px,7vw,34px)}
+.io div{background:var(--k2);border-radius:16px;padding:16px;font-weight:700}
 #cmp{color:var(--m)}#cmp:empty{display:none}
 #srcs .t i{background:var(--k)}
 .top{font-size:16px;margin:6px 0 8px}
@@ -156,3 +156,4 @@ textarea{width:100%;border-radius:10px;border:1.5px solid var(--ln);background:v
 .tls{display:flex;gap:8px;margin-top:10px}.tls button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--k);min-height:48px}.tls svg{width:20px;height:20px}
 .white .seg{background:#ececec;margin-top:10px}.white .seg [aria-pressed=true]{background:var(--k);color:var(--w)}#gh{font-size:14px;margin-top:8px}
 #vz{min-height:64px;font-size:18px}#vz.on{background:var(--w)}#vs{min-height:1.4em}
+#gds .t i{background:var(--k)}

@@ -145,16 +145,23 @@ function drawPer(){
  const [a,b]=range(),F=per.m==='livre';$('step').hidden=F;$('dates').hidden=!F;
  if(document.activeElement!==$('da'))$('da').value=per.a;if(document.activeElement!==$('db'))$('db').value=per.b;
  const s={day:'numeric',month:'short'};$('plab').textContent=per.m==='dia'?(a===today()?'Hoje, ':a===add(today(),-1)?'Ontem, ':'')+df(a,a>=add(today(),-1)?{day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'long'}):per.m==='sem'?`${df(a,s)} a ${df(b,s)}`:per.m==='mes'?df(a,{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase()):a.slice(0,4);
- $('next').disabled=b>=today()}
+}
 $('prev').onclick=()=>{per.r=shift(-1);pick=null;draw()};$('next').onclick=()=>{per.r=shift(1);pick=null;draw()};
 for(const k of ['a','b'])$('d'+k).onchange=e=>{if(valid(e.target.value)){per[k]=e.target.value;pick=null;draw()}};
 
 /* resumo */
+/* guardado no período: o que entrou e saiu das caixinhas, mais o que foi só registrado em Contas ("Já está lá").
+   Não conta o valor que já existia quando a caixinha foi criada, e não soma duas vezes o mesmo valor na mesma caixinha e mês */
+function guardados(a,b){const mov=txs().filter(t=>t.b&&!(t.x&&t.n==='Já estava guardado')),L=mov.map(t=>({d:t.d,b:t.b,v:t.k==='save'?t.v:-t.v})),usado=new Set();
+ for(const [id,x] of rows)if(x.tipo==='conta'&&x.dados?.t==='guardar'&&x.dados.ok){const c=x.dados,j=mov.findIndex((t,i)=>!usado.has(i)&&t.k==='save'&&t.b===c.b&&t.v===c.v&&t.d.slice(0,7)===c.m);if(j>=0){usado.add(j);continue}
+  const d=iso(new Date(c.c||0));L.push({d:d.slice(0,7)===c.m?d:c.m+'-01',b:c.b,v:c.v})}
+ return L.filter(x=>x.d>=a&&x.d<=b)}
 function drawRes(){
  const [a,b]=range(),l=btw(a,b),T=today(),o=sum(l,'out'),i=sum(l,'in'),live=T>=a&&T<=b,end=live?T:b,days=Math.round((dt(end)-dt(a))/864e5)+1;
- let cmp='',pl=[];if(per.m!=='livre'){const [pa,pb]=range(shift(-1)),pe=live&&add(pa,days-1)<pb?add(pa,days-1):pb;pl=btw(pa,pe);
+ let cmp='',pl=[];if(per.m!=='livre'&&a<=T){const [pa,pb]=range(shift(-1)),pe=live&&add(pa,days-1)<pb?add(pa,days-1):pb;pl=btw(pa,pe);
   if(pl.length){const x=o-sum(pl,'out'),n={dia:'no dia anterior',sem:'na semana anterior',mes:'no mês anterior',ano:'no ano anterior'}[per.m];cmp=x?`Saíram ${R(Math.abs(x))} a ${x>0?'mais':'menos'} que ${n}${live&&per.m!=='dia'?', até este mesmo dia':''}`:`Igual ao que foi gasto ${n}`}}
- $('io').innerHTML=`<button class="e" data-k="in">Entrou<span class="num">${ready?R(i):'…'}</span></button><button class="s" data-k="out">Saiu<span class="num">${ready?R(o):'…'}</span></button><p>${i-o<0?'Saiu a mais':'Sobrou'}<span class="num">${ready?R(Math.abs(i-o)):'…'}</span></p>`;
+ const gl=guardados(a,b),gs=gl.reduce((s,x)=>s+x.v,0);
+ $('io').innerHTML=`<button class="e" data-k="in">Entrou<span class="num">${ready?R(i):'…'}</span></button><button class="s" data-k="out">Saiu<span class="num">${ready?R(o):'…'}</span></button><div>Guardei<span class="num">${ready?R(gs):'…'}</span></div><div>${i-o<0?'Saiu a mais':'Sobrou'}<span class="num">${ready?R(Math.abs(i-o)):'…'}</span></div>`;
  $('cmp').textContent=cmp;$('graf').hidden=a===b;
  seg($('ser'),[['out','Saídas'],['in','Entradas']],ser,v=>{ser=v;pick=null;drawRes()});
  const long=per.m==='ano'||(dt(b)-dt(a))/864e5>62,bk=[];
@@ -175,11 +182,15 @@ function drawRes(){
  const ys=Object.entries(y).sort((p,q)=>q[1]-p[1]),dv=Object.entries(aberto).filter(e=>e[1]>0);
  $('pays').hidden=!ys.some(e=>e[0])&&!dv.length;
  $('pays').innerHTML=`<h2 style="margin-bottom:8px">Como você pagou</h2><div class="cat">`+ys.map(([k,v])=>`<button data-pay="${esc(k)}">${ic(k?'card':'tag')}<b>${esc(k||'Não informado')}</b><span class="num" style="font-size:20px">${R(v)}</span><span class="t"><i style="width:${v/ys[0][1]*100}%"></i></span></button>`).join('')+`</div>${dv.length?`<p style="margin-top:10px">Compras no crédito ainda sem fatura paga: <b>${dv.map(([k,v])=>bkN(k)+' '+R(v)).join(', ')}</b></p>`:''}`;
- drawDicas(a,b,l,o,i,pl)}
+ const z={};for(const x of gl)z[x.b]=(z[x.b]||0)+x.v;const zs=Object.entries(z).filter(e=>e[1]).sort((p,q)=>q[1]-p[1]),zm=Math.max(1,...zs.map(e=>Math.abs(e[1])));
+ $('gds').hidden=!zs.length;$('gds').innerHTML=`<h2 style="margin-bottom:8px">Onde você guardou</h2><div class="cat">`+zs.map(([k,v])=>`<button data-go="caixinhas">${ic('box')}<b>${esc(boxes().find(b=>b.id===k)?.n||'Caixinha apagada')}</b><span class="num" style="font-size:20px">${R(v)}</span><span class="t"><i style="width:${Math.max(0,v)/zm*100}%"></i></span></button>`).join('')+'</div>';
+ drawDicas(a,b,l,o,i,pl,gs)}
 $('pays').onclick=e=>{const b=e.target.closest('[data-pay]');if(b?.dataset.pay){fl.k='out';fl.g='';$('fq').value=b.dataset.pay;go('extrato')}};
 
 /* boas práticas: contas feitas aqui mesmo, sem IA */
-function drawDicas(a,b,l,o,i,pl){
+function drawDicas(a,b,l,o,i,pl,gd){
+ if(a>today()&&!l.length){const C=per.m==='mes'?contas(a.slice(0,7)):[],f=t=>C.reduce((s,c)=>s+(c.t===t?valor(c):0),0);
+  $('dicas').innerHTML=`<h2>Ainda não chegou</h2><p class="mut">${C.length?`Em Contas, este mês já tem ${[f('pagar')&&R(f('pagar'))+' a pagar',f('receber')&&R(f('receber'))+' a receber',f('guardar')&&R(f('guardar'))+' de caixinhas'].filter(Boolean).join(', ')}.`:'O resumo aparece aqui quando você começar a anotar.'}</p>${per.m==='mes'?'<button class="lnk" data-mes style="justify-self:start">Ver contas deste mês</button>':''}`;return}
  const bom=[],ruim=[],passo=[],by=(L)=>{const g={};for(const t of L)if(t.k==='out'&&t.s)g[t.g]=(g[t.g]||0)+t.s;return g},g=by(l),h=by(pl),top=Object.entries(g).sort((x,y)=>y[1]-x[1]),po=sum(pl,'out');
  const n={dia:'dia',sem:'semana',mes:'mês',ano:'ano',livre:'período'}[per.m],ant={dia:'o dia anterior',sem:'a semana anterior',mes:'o mês anterior',ano:'o ano anterior'}[per.m],pc=(x,y)=>Math.round(x/y*100);
  if(i>o&&i)bom.push(`Entrou mais do que saiu. Sobraram ${R(i-o)}, ${pc(i-o,i)}% do que você ganhou.`);
@@ -188,7 +199,7 @@ function drawDicas(a,b,l,o,i,pl){
   const df2=[...new Set([...Object.keys(g),...Object.keys(h)])].map(k=>[k,(g[k]||0)-(h[k]||0)]).sort((x,y)=>y[1]-x[1]),up=df2[0],dn=df2[df2.length-1];
   if(up&&up[1]>2000&&h[up[0]])ruim.push(`${tag(up[0]).n} subiu ${R(up[1])} comparado com ${ant}.`);
   if(dn&&dn[1]<-2000&&g[dn[0]])bom.push(`${tag(dn[0]).n} caiu ${R(-dn[1])} comparado com ${ant}.`)}
- const gd=l.reduce((s,t)=>s+(t.x?0:t.k==='save'?t.v:t.k==='draw'?-t.v:0),0);if(gd>0)bom.push(`Você guardou ${R(gd)} nas caixinhas.`);if(gd<0)ruim.push(`Você tirou ${R(-gd)} das caixinhas.`);
+ if(gd>0)bom.push(`Você guardou ${R(gd)} nas caixinhas.`);if(gd<0)ruim.push(`Você tirou ${R(-gd)} das caixinhas.`);
  if(per.m==='mes'){const m=a.slice(0,7),P=contas(m).filter(c=>c.t==='pagar'),at=P.filter(atrasada);
   if(P.length&&P.every(paga))bom.push('Todas as contas do mês estão pagas.');if(at.length)ruim.push(`${at.length===1?'Uma conta está atrasada':at.length+' contas estão atrasadas'}: ${at.map(c=>c.n).slice(0,3).join(', ')}.`);
   if(cfg.lim){if(o>cfg.lim)ruim.push(`Você passou ${R(o-cfg.lim)} do limite do mês.`);else if(b<today())bom.push(`Você ficou dentro do limite de ${R(cfg.lim)}.`)}
@@ -196,7 +207,7 @@ function drawDicas(a,b,l,o,i,pl){
  if(top.length>1&&!['fatura','contas'].includes(top[0][0])&&o&&top[0][1]/o>.4)ruim.push(`${tag(top[0][0]).n} levou ${pc(top[0][1],o)}% do que saiu.`);
  if(g.fatura)passo.push(`${R(g.fatura)} foram para faturas sem as compras anotadas. Anote as compras no crédito para saber onde esse dinheiro foi.`);
  const cut=top.find(x=>!['fatura','contas','casa'].includes(x[0]));if(cut&&cut[1]>=5000&&per.m!=='dia'&&per.m!=='livre')passo.push(`Cortando 10% de ${tag(cut[0]).n}, sobram uns ${R(Math.round(cut[1]/1000)*100)} por ${n}.`);
- if(per.m==='mes'&&i>o&&gd<=0&&!contas(a.slice(0,7)).some(c=>c.t==='guardar'&&paga(c)))passo.push('Sobrou dinheiro e nada foi para as caixinhas. Vale guardar uma parte.');
+ if(per.m==='mes'&&i>o&&gd<=0)passo.push('Sobrou dinheiro e nada foi para as caixinhas. Vale guardar uma parte.');
  const G=(t,ic_,L)=>L.length?`<div><h3>${t}</h3><ul>${L.slice(0,3).map(x=>`<li>${ic(ic_)}<span>${esc(x)}</span></li>`).join('')}</ul></div>`:'';
  const H=G('O que foi bem','ok',bom)+G('O que merece atenção','al',ruim)+G('Próximo passo','right',passo);
  $('dicas').innerHTML=`<h2>Como foi o ${per.m==='sem'?'período':n}</h2>${H||'<p class="mut">Ainda há poucos registros para comparar. Conforme você anota, as dicas aparecem aqui.</p>'}<button class="lnk" data-go="ia" style="justify-self:start">Perguntar à IA</button>`}
@@ -207,6 +218,8 @@ $('read').onclick=e=>{const b=e.target.closest('[data-day]');if(b){const M=per.m
 $('bars').onpointerover=rd;$('bars').onfocusin=rd;$('bars').onpointerleave=()=>{if(pick===null)drawRes()};
 $('bars').onclick=e=>{const b=e.target.closest('[data-b]');if(b){pick=pick===b.dataset.b?null:b.dataset.b;drawRes()}};
 $('cats').onclick=e=>{const b=e.target.closest('[data-g]');if(b){fl.g=b.dataset.g;fl.k='';$('fq').value='';go('extrato')}};
+
+$('dicas').onclick=e=>{if(e.target.closest('[data-mes]')){cm=range()[0].slice(0,7);go('contas')}};
 
 /* extrato */
 function drawList(){
@@ -421,6 +434,7 @@ const chat=[];let pens=false;
 function contexto(){const T=today(),rs=c=>c/100,L=txs(),M={};
  for(const t of L){const m=t.d.slice(0,7);if(m<maisMes(T.slice(0,7),-12))continue;const x=M[m]??={entrou:0,saiu:0,gastos_por_tag:{},gastos_por_pagamento:{},ganhos_por_origem:{}},ad=(o,k)=>o[k]=Math.round((o[k]||0)*100+t.s)/100;
   if(t.k==='in'){ad(x,'entrou');ad(x.ganhos_por_origem,t.n||'Sem descrição')}if(t.k==='out'&&t.s){ad(x,'saiu');ad(x.gastos_por_tag,tag(t.g).n);ad(x.gastos_por_pagamento,payN(t)||'Não informado')}}
+ for(const m in M)M[m].guardou=rs(guardados(m+'-01',moEnd(m+'-01')).reduce((s,x)=>s+x.v,0));
  const C={};for(let i=-2;i<3;i++){const m=maisMes(T.slice(0,7),i),l=contas(m);if(l.length)C[m]=l.map(c=>({tipo:c.t,nome:c.t==='guardar'?boxes().find(b=>b.id===c.b)?.n||c.n:c.n,valor:rs(valor(c)),feito:paga(c),...(c.dia?{dia:c.dia}:{}),...(atrasada(c)?{atrasada:true}:{})}))}
  return{hoje:T,saldo_disponivel:rs((cfg.open||0)+net()),credito_ainda_sem_pagar:Object.fromEntries(Object.entries(aberto).filter(e=>e[1]>0).map(([k,v])=>[bkN(k),rs(v)])),limite_de_gastos_do_mes:cfg.lim?rs(cfg.lim):null,caixinhas:boxes().map(b=>({nome:b.n,guardado:rs(boxBal(b.id)),meta:b.goal?rs(b.goal):null,prazo:b.dl||null})),totais_por_mes:M,contas_do_mes:C,
   ultimos_registros:L.slice(0,250).map(t=>[t.d,{out:'gasto',in:'ganho',save:'guardou',draw:'retirou'}[t.k],rs(t.v),t.k==='out'?tag(t.g).n:t.b?boxes().find(b=>b.id===t.b)?.n:'',t.n,payN(t)].join(' | '))}}
