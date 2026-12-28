@@ -26,7 +26,7 @@
 
 <nav aria-label="Principal"><div class="brand">Finanças</div></nav>
 <main>
-<header><h1 id="ttl">Oi, Guilherme</h1><div><button id="eye" aria-label="Esconder valores"></button><button id="gear" aria-label="Ajustes"></button></div></header>
+<header><h1 id="ttl">Oi, Guilherme</h1><div><button id="ask" aria-label="Perguntar à IA"></button><button id="eye" aria-label="Esconder valores"></button><button id="gear" aria-label="Ajustes"></button></div></header>
 <p id="note" role="status" hidden></p>
 
 <section class="view home" id="v-inicio">
@@ -35,18 +35,34 @@
    <div class="seg" id="kinds" role="group" aria-label="Tipo de registro"></div>
    <label class="amt"><b>R$</b><input id="amt" class="num" inputmode="decimal" placeholder="0" aria-label="Valor em reais" maxlength="14"></label>
    <div class="chips" id="chips" role="group" aria-label="Tag"></div>
+   <div id="pay"><div class="seg" id="pk" role="group" aria-label="Forma de pagamento"></div><div class="chips" id="pb" role="group" aria-label="Banco"></div></div>
    <div class="row2"><input id="memo" maxlength="80" aria-label="Detalhe"><select id="day" aria-label="Dia"><option value="0">Hoje</option><option value="1">Ontem</option><option value="2">Outro dia</option></select></div>
    <input id="odate" type="date" aria-label="Data do registro" hidden style="background:#fff;color:#0a0a0a;color-scheme:light">
    <p id="err" role="alert" hidden></p>
    <button class="go" id="go">Pronto</button>
   </form>
-  <label class="say"><span style="margin:0">Ou fale tudo de uma vez</span><input id="say" maxlength="160" placeholder="gastei 45 no mercado" enterkeyhint="done"></label>
+  <label class="say"><span style="margin:0">Ou fale tudo de uma vez</span><input id="say" maxlength="160" placeholder="gastei 45 no mercado no crédito Nubank" enterkeyhint="done"></label>
  </div>
  <div>
   <div class="bal" id="bal"></div>
   <div class="trio" id="trio"></div>
   <div class="white" id="last"></div>
  </div>
+</section>
+
+<section class="view" id="v-contas" hidden>
+ <div class="step"><button id="cprv" aria-label="Mês anterior"></button><span id="cm"></span><button id="cnxt" aria-label="Próximo mês"></button></div>
+ <div class="pair" id="ct3"></div>
+ <p id="cprev" hidden></p>
+ <div class="acts"><button class="btn" id="ccp"><span></span></button><button class="btn gh" id="ccl">Colar do bloco de notas</button></div>
+ <div class="cts"><div class="white" id="ct-pagar"></div><div><div class="white" id="ct-receber"></div><div class="white" id="ct-guardar"></div></div></div>
+</section>
+
+<section class="view" id="v-ia" hidden>
+ <p class="mut" style="max-width:60ch">Pergunte sobre seus gastos, ganhos, contas e caixinhas. A IA só lê os números, não muda nada, e pode errar.</p>
+ <div id="chat" aria-live="polite"></div>
+ <div class="chips" id="sug"></div>
+ <form id="iform" autocomplete="off"><input id="iq" maxlength="500" placeholder="Escreva sua pergunta" aria-label="Sua pergunta"><button class="btn or" id="igo">Perguntar</button></form>
 </section>
 
 <div id="per" hidden>
@@ -56,8 +72,10 @@
 </div>
 <section class="view res" id="v-resumo" hidden>
  <div><div class="io" id="io"></div><p id="cmp"></p>
+ <button class="lnk" data-go="extrato" style="justify-self:start">Ver extrato do período</button>
+ <div class="panel" id="dicas"></div>
  <div id="graf"><div class="head" style="margin-bottom:14px"><p id="read" aria-live="polite" style="font-weight:650"></p><div class="seg" id="ser" role="group" aria-label="O que mostrar no gráfico" style="flex:none"></div></div><div class="bars" id="bars"></div><div class="axis" id="axis"></div></div></div>
- <div><div class="white" id="cats"></div><div class="white" id="srcs"></div></div>
+ <div><div class="white" id="cats"></div><div class="white" id="srcs"></div><div class="white" id="pays"></div></div>
 </section>
 
 <section class="view" id="v-extrato" hidden>

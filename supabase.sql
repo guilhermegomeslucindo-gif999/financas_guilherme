@@ -3,7 +3,7 @@
 create table if not exists public.financas (
   user_id   uuid        not null default auth.uid() references auth.users (id) on delete cascade,
   id        text        not null,
-  tipo      text        not null check (tipo in ('registro', 'tag', 'caixinha', 'ajuste')),
+  tipo      text        not null check (tipo in ('registro', 'tag', 'caixinha', 'ajuste', 'conta')),
   dados     jsonb       not null,
   criado_em timestamptz not null default now(),
   primary key (user_id, id)

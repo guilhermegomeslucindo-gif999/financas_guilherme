@@ -1,18 +1,24 @@
 # Finanças do Guilherme
 
-Painel de gastos, ganhos e caixinhas. A Vercel mostra a página e o Supabase guarda os dados, então tudo continua salvo quando você fecha, troca de aparelho ou publica uma versão nova.
+Painel de gastos, ganhos, contas do mês e caixinhas. A Vercel mostra a página e o Supabase guarda os dados, então nada se perde quando você fecha, troca de aparelho ou publica uma versão nova.
 
-## O que já está pronto
-O banco já está criado no projeto **guilhermegomeslucindo-gif999's Project** do Supabase e o `config.js` aponta para ele. O `supabase.sql` é só uma cópia, não precisa rodar.
+## Atualizar para esta versão
+Descompacte o zip e envie **os arquivos de dentro da pasta** para o mesmo repositório do GitHub, substituindo os antigos. A pasta `api` precisa ir junto. A Vercel atualiza sozinha. O banco já está pronto e o `supabase.sql` é só uma cópia, não precisa rodar.
 
-O painel pede um código de 3 números ao abrir. O código é conferido no banco e não está em nenhum arquivo daqui. A cada 5 erros o acesso trava por um tempo que vai aumentando (15 minutos, 30 minutos, 1 hora, até 24 horas).
+## Ligar a IA
+O painel funciona sem isso. Só a tela **Perguntar** precisa de uma chave da Anthropic, que é paga por uso e separada da assinatura do Claude.
 
-## 1. GitHub e Vercel
-1. Descompacte o zip. No GitHub, crie um repositório (pode ser privado) e envie **os arquivos de dentro da pasta**, com o `index.html` na raiz.
-2. Na Vercel, clique em **Add New > Project**, escolha o repositório, deixe **Framework Preset: Other** e clique em **Deploy**. Não há comando de build.
+1. Entre em https://platform.claude.com, coloque um pouco de crédito e crie uma chave em **API Keys**. Vale definir um limite de gasto por mês.
+2. Na Vercel, abra o projeto, vá em **Settings > Environment Variables** e crie `ANTHROPIC_API_KEY` com a chave como valor.
+3. Em **Deployments**, abra o menu do último e clique em **Redeploy**.
 
-## 2. No celular
-Abra o endereço da Vercel, digite o código e use **Adicionar à Tela de Início** no menu do navegador. Ele abre como um app.
+Nunca coloque essa chave no GitHub nem no `config.js`. A cada pergunta, um resumo dos seus números e os registros mais recentes são enviados para a Anthropic responder.
+
+## Código de acesso
+O código de 3 números é conferido no banco e não está em nenhum arquivo daqui. A cada 5 erros o acesso trava por um tempo que vai aumentando (15 minutos até 24 horas).
+
+## No celular
+Abra o endereço da Vercel, digite o código e use **Adicionar à Tela de Início** no menu do navegador.
 
 ## Se algo não funcionar
 - **Dados não carregam depois de muito tempo sem uso**: o Supabase gratuito pausa projetos parados. Abra o projeto no painel dele e clique em **Restore**. Os dados voltam.

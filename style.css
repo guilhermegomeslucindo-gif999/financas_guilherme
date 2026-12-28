@@ -126,3 +126,30 @@ body.fora nav,body.fora main{display:none}
 #modes button{flex:1 1 auto;padding:0 6px;font-size:14px}#ser button{padding:0 12px}
 @media(min-width:760px){#modes button{flex:1;font-size:15px}}
 #login #cod{height:92px;font-size:60px;text-align:center;letter-spacing:.3em;padding-left:.3em}
+#pay{display:grid;gap:8px}#pb button{padding:0 13px}
+textarea{width:100%;border-radius:10px;border:1.5px solid var(--ln);background:var(--k);color:inherit;padding:12px 14px;font:inherit;font-size:16px;resize:vertical}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--ln)}
+.pair div{padding:14px 8px 14px 12px;border-left:1px solid var(--ln);font-size:14px}.pair div:first-child{border:0;padding-left:0}
+.pair .num{display:block;font-size:clamp(20px,5.6vw,34px);margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.cts,.cts>div:last-child{display:grid;gap:20px;align-content:start}
+@media(min-width:1040px){.cts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.ci{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;border-bottom:1px solid #e4e4e4}
+.ck{display:grid;place-items:center;width:44px;height:52px;margin-left:-8px}.ck i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:2.5px solid var(--k)}.ck svg{width:18px;height:18px;stroke-width:3.4;color:transparent}
+.ck[aria-pressed=true] i{background:var(--o)}.ck[aria-pressed=true] svg{color:var(--k)}.ck:disabled{opacity:.45}
+.cn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:9px 0;min-height:52px}
+.cn b{display:block;font-weight:700;overflow-wrap:anywhere;line-height:1.25}.cn small{display:block;font-size:14px;color:var(--mw)}.cn .num{font-size:20px}
+.ci.ok b{font-weight:500;color:var(--mw)}.ci.ok .num{color:var(--mw)}.ci.at small{color:#b03a00;font-weight:700}
+.white form{display:grid;grid-template-columns:minmax(0,1fr) 104px 48px;gap:8px;margin-top:14px}
+.white form input,.white form select{background:#f1f1f1;border-color:#f1f1f1;color-scheme:light;padding:0 12px}.white form input::placeholder{color:var(--mw)}
+.ad{display:grid;place-items:center;background:var(--o);border-radius:10px;min-height:48px}
+.rvs{display:grid;gap:8px}.rvs h3{font-size:16px;margin-top:8px}
+.rv{display:grid;grid-template-columns:28px minmax(0,1fr) 92px;gap:4px 8px;align-items:center}.rv small{grid-column:2/-1;color:var(--m);font-size:14px}.rv input:not([type=checkbox]){padding:0 10px}
+@media(max-width:600px){.white form{grid-template-columns:minmax(0,1fr) 56px}.white form>:first-child{grid-column:1/-1}}
+[id^=cs-]{white-space:nowrap;font-size:15px}
+#dicas{gap:16px}#dicas h3{font-size:16px;font-weight:700}#dicas ul{display:grid;gap:8px;margin-top:8px}#dicas li{border:0;align-items:flex-start;gap:10px}#dicas li span:last-child{margin:0;font-size:16px}#dicas li svg{color:var(--o);margin-top:1px}
+#chat{display:grid;gap:12px;max-width:760px}#chat div{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 16px;border-radius:16px;max-width:88%}#chat .eu{justify-self:end;background:var(--o);color:var(--k);font-weight:600}#chat .ela{justify-self:start;background:var(--k2)}
+#sug{max-width:760px}#sug button{padding:8px 14px;box-shadow:inset 0 0 0 1.5px #666;text-align:left}
+#iform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:760px}
+@media(max-width:899px){nav .dk{display:none}#iform{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--k);padding-block:8px}}
+@media(min-width:900px){#ask{display:none}}
