@@ -1,7 +1,7 @@
 {
 const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const P={home:'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',chart:'M4 20V11M10 20V4M16 20v-7M21 20H3',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',box:'M3 9l2-5h14l2 5M3 9v11h18V9H3M12 4v5M9 13h6',plus:'M12 5v14M5 12h14',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 9a3 3 0 100 6 3 3 0 000-6',off:'M3 3l18 18M6 6.500C3.500 8.300 2 12 2 12s4 7 10 7c1.800 0 3.400-.6 4.800-1.400M10 5.200C16 4 22 12 22 12s-1 1.800-2.700 3.500',gear:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',x:'M6 6l12 12M18 6L6 18',edit:'M4 20l1-5L16 4l4 4L9 19l-5 1',
-cart:'M3 4h2l2.500 11h10L20 7H6M9 20h.01M16 20h.01',car:'M4 16v-4l2-5h12l2 5v4H4M4 12h16M7 16v2M17 16v2',fork:'M7 3v7M4 3v5a3 3 0 006 0V3M7 11v10M17 21V3c-3 1-4 5-4 9h4',house:'M3 11l9-8 9 8M5 10v10h14V10',bill:'M6 3h12v18l-3-2-3 2-3-2-3 2V3M9 8h6M9 12h6',heart:'M12 20S3 14 3 8.500A4.500 4.500 0 0112 7a4.500 4.500 0 019 1.500C21 14 12 20 12 20',ball:'M12 3l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L12 17l-5.600 3 1.300-6.200L3 9.500l6.300-.7L12 3',bag:'M5 8h14l1 13H4L5 8M9 8V6a3 3 0 016 0v2',play:'M3 5h18v14H3V5M10 9l5 3-5 3V9',book:'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1V5M12 6v14',fuel:'M4 21V4h9v17M3 21h11M7 8h3M13 11h3v6a2 2 0 004 0V9l-3-3',tag:'M3 12V4h8l10 10-8 8L3 12M7.500 8h.01',card:'M3 6h18v13H3V6M3 10h18M7 15h4',cal:'M4 6h16v15H4V6M4 11h16M8 3v5M16 3v5M9 16l2 2 4-4',ask:'M4 5h16v11H11l-5 4v-4H4V5M8 9h8M8 12h5',ok:'M5 12l5 5L20 6',al:'M12 4v10M12 19h.01',in:'M12 4v13M6 11l6 6 6-6M4 21h16'};
+cart:'M3 4h2l2.500 11h10L20 7H6M9 20h.01M16 20h.01',car:'M4 16v-4l2-5h12l2 5v4H4M4 12h16M7 16v2M17 16v2',fork:'M7 3v7M4 3v5a3 3 0 006 0V3M7 11v10M17 21V3c-3 1-4 5-4 9h4',house:'M3 11l9-8 9 8M5 10v10h14V10',bill:'M6 3h12v18l-3-2-3 2-3-2-3 2V3M9 8h6M9 12h6',heart:'M12 20S3 14 3 8.500A4.500 4.500 0 0112 7a4.500 4.500 0 019 1.500C21 14 12 20 12 20',ball:'M12 3l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L12 17l-5.600 3 1.300-6.200L3 9.500l6.300-.7L12 3',bag:'M5 8h14l1 13H4L5 8M9 8V6a3 3 0 016 0v2',play:'M3 5h18v14H3V5M10 9l5 3-5 3V9',book:'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1V5M12 6v14',fuel:'M4 21V4h9v17M3 21h11M7 8h3M13 11h3v6a2 2 0 004 0V9l-3-3',tag:'M3 12V4h8l10 10-8 8L3 12M7.500 8h.01',card:'M3 6h18v13H3V6M3 10h18M7 15h4',cal:'M4 6h16v15H4V6M4 11h16M8 3v5M16 3v5M9 16l2 2 4-4',ask:'M4 5h16v11H11l-5 4v-4H4V5M8 9h8M8 12h5',ok:'M5 12l5 5L20 6',al:'M12 4v10M12 19h.01',mic:'M12 3a3 3 0 013 3v5a3 3 0 01-6 0V6a3 3 0 013-3M5 11a7 7 0 0014 0M12 18v3',in:'M12 4v13M6 11l6 6 6-6M4 21h16'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]||P.tag}"/></svg>`;
 const DEF=[['mercado','Supermercado','cart',/mercad|feira|hortifruti|acougue|padaria/],['uber','Uber','car',/uber|\b99\b|taxi|corrida/],['comida','Comida','fork',/comida|almoc|jant|lanch|ifood|restaurante|pizza|hamburg|cafe|acai/],['casa','Casa','house',/aluguel|condominio|moveis|\bcasa\b/],['contas','Contas','bill',/\bcontas?\b|luz|agua|internet|celular|boleto|energia/],['combustivel','Combustível','fuel',/gasolina|combustivel|posto|etanol/],['saude','Saúde','heart',/farmacia|remedio|medic|dentista|academia|saude/],['lazer','Lazer','ball',/lazer|cinema|show|bar\b|cerveja|viagem|festa/],['compras','Compras','bag',/roupa|tenis|shopping|shopee|amazon|compras/],['assinaturas','Assinaturas','play',/netflix|spotify|assinatura/],['estudo','Estudo','book',/curso|livro|faculdade|escola|estudo/],['outros','Outros','tag',/outros/]];
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -196,7 +196,7 @@ function drawDicas(a,b,l,o,i,pl){
  if(top.length>1&&!['fatura','contas'].includes(top[0][0])&&o&&top[0][1]/o>.4)ruim.push(`${tag(top[0][0]).n} levou ${pc(top[0][1],o)}% do que saiu.`);
  if(g.fatura)passo.push(`${R(g.fatura)} foram para faturas sem as compras anotadas. Anote as compras no crédito para saber onde esse dinheiro foi.`);
  const cut=top.find(x=>!['fatura','contas','casa'].includes(x[0]));if(cut&&cut[1]>=5000&&per.m!=='dia'&&per.m!=='livre')passo.push(`Cortando 10% de ${tag(cut[0]).n}, sobram uns ${R(Math.round(cut[1]/1000)*100)} por ${n}.`);
- if(per.m==='mes'&&i>o&&gd<=0)passo.push('Sobrou dinheiro e nada foi para as caixinhas. Vale guardar uma parte.');
+ if(per.m==='mes'&&i>o&&gd<=0&&!contas(a.slice(0,7)).some(c=>c.t==='guardar'&&paga(c)))passo.push('Sobrou dinheiro e nada foi para as caixinhas. Vale guardar uma parte.');
  const G=(t,ic_,L)=>L.length?`<div><h3>${t}</h3><ul>${L.slice(0,3).map(x=>`<li>${ic(ic_)}<span>${esc(x)}</span></li>`).join('')}</ul></div>`:'';
  const H=G('O que foi bem','ok',bom)+G('O que merece atenção','al',ruim)+G('Próximo passo','right',passo);
  $('dicas').innerHTML=`<h2>Como foi o ${per.m==='sem'?'período':n}</h2>${H||'<p class="mut">Ainda há poucos registros para comparar. Conforme você anota, as dicas aparecem aqui.</p>'}<button class="lnk" data-go="ia" style="justify-self:start">Perguntar à IA</button>`}
@@ -284,14 +284,18 @@ const doTx=(c,o={})=>strip({k:TP[c.t][1],v:c.v,d:today(),n:c.n,g:c.t==='pagar'?(
 function palpite(n){const s=norm(n);if(/fatura/.test(s)&&inBank(s))return{g:'fatura',fat:true,bk:inBank(s)};
  if(/\((\d+)\/(\d+)\)|\b(renner|riachuelo|magalu|shein|cama|sofa|geladeira|fogao|ar condicionado|mac|macbook|iphone|notebook)\b/.test(s))return{g:'compras'};if(/\b(mei|das|tim|net|claro|vivo|oi|imposto|iptu|ipva|seguro)\b/.test(s))return{g:'contas'};
  const T=tags(),h=T.find(t=>norm(t.n).length>2&&s.includes(norm(t.n)))||T.find(t=>DEF.find(d=>d[0]===t.id)?.[3].test(s));return{g:h?.id||'outros'}}
-for(const t in TP)$('ct-'+t).innerHTML=`<div class="head"><h2>${TP[t][0]}</h2><span id="cs-${t}" class="mut"></span></div><div id="cl-${t}"></div><form data-t="${t}" autocomplete="off" novalidate>${t==='guardar'?'<select id="qn-guardar" aria-label="Caixinha"></select>':`<input id="qn-${t}" maxlength="80" aria-label="Nome" placeholder="${t==='pagar'?'TIM, internet, celular (1/7)…':'Quem deve e por quê'}">`}<input id="qv-${t}" inputmode="decimal" maxlength="14" aria-label="Valor" placeholder="R$ 0"><button class="ad" aria-label="Adicionar em ${TP[t][0]}">${ic('plus')}</button></form>`;
+for(const t in TP)$('ct-'+t).innerHTML=`<div class="head"><h2>${TP[t][0]}</h2><span id="cs-${t}" class="mut"></span></div><div id="cl-${t}"></div><form data-t="${t}" autocomplete="off" novalidate>${t==='guardar'?'<select id="qn-guardar" aria-label="Caixinha"></select>':`<input id="qn-${t}" maxlength="80" aria-label="Nome" placeholder="${t==='pagar'?'TIM, internet, celular (1/7)…':'Quem deve e por quê'}">`}<input id="qv-${t}" inputmode="decimal" maxlength="14" aria-label="Valor" placeholder="R$ 0"><button class="ad" aria-label="Adicionar em ${TP[t][0]}">${ic('plus')}</button></form>${t==='guardar'?'<div class="seg" id="gm" role="group" aria-label="Esse dinheiro já está na caixinha?"></div><p id="gh" class="mut"></p>':''}<div class="tls"><button data-voz="${t}">${ic('mic')}Falar</button>${t==='guardar'?'':`<button data-colar="${t}">${ic('list')}Colar texto</button>`}</div>`;
+/* guardar: 'vou' entra na caixinha quando der check; 'ja' só registra, porque o dinheiro já está lá */
+let gm='vou';
+function drawGm(){seg($('gm'),[['vou','Vou guardar'],['ja','Já está lá']],gm,v=>{gm=v;drawGm()});$('gh').textContent=gm==='ja'?'Só registra no mês. O saldo e a caixinha não mudam.':'Fica como lembrete. O valor entra na caixinha quando você der check.'}
+drawGm();
 function drawContas(){const T=today(),C=contas(cm),src=origem();
  $('cm').textContent=mesN(cm).replace(/^./,c=>c.toUpperCase());
  for(const t in TP){const L=C.filter(c=>c.t===t),tot=L.reduce((s,c)=>s+valor(c),0),ok=L.filter(paga).reduce((s,c)=>s+valor(c),0);
   $('cs-'+t).textContent=L.length?`${R(ok)} de ${R(tot)}`:'';
   $('cl-'+t).innerHTML=L.map(c=>{const p=paga(c),b=c.t==='guardar'&&boxes().find(x=>x.id===c.b)?.n,n=c.t==='guardar'?(b||c.n||'Caixinha'):c.n;
    const s=[c.t==='guardar'&&!b&&'escolha a caixinha',atrasada(c)?(c.dia&&c.m===T.slice(0,7)?'venceu dia '+c.dia:'atrasada'):c.dia&&!p&&'vence dia '+c.dia,c.t==='pagar'&&!c.fat&&payN(c)].filter(Boolean).join(', ');
-   return `<div class="ci${p?' ok':''}${atrasada(c)?' at':''}"><button class="ck" data-ck="${esc(c.id)}" aria-pressed="${p}" aria-label="${esc(n)}: marcar como ${TP[t][2]}"><i>${ic('ok')}</i></button><button class="cn" data-ci="${esc(c.id)}"><span><b>${esc(n)}</b>${s?`<small>${esc(s)}</small>`:''}</span><span class="num">${R(valor(c))}</span></button></div>`}).join('')||`<p class="empty">${!ready?'Carregando…':t==='pagar'?'Nenhuma conta neste mês. Adicione abaixo.':t==='receber'?'Nada a receber neste mês.':'Se for guardar neste mês, anote aqui. Ao dar check, o valor entra na caixinha.'}</p>`}
+   return `<div class="ci${p?' ok':''}${atrasada(c)?' at':''}"><button class="ck" data-ck="${esc(c.id)}" aria-pressed="${p}" aria-label="${esc(n)}: marcar como ${TP[t][2]}"><i>${ic('ok')}</i></button><button class="cn" data-ci="${esc(c.id)}"><span><b>${esc(n)}</b>${s?`<small>${esc(s)}</small>`:''}</span><span class="num">${R(valor(c))}</span></button></div>`}).join('')||`<p class="empty">${!ready?'Carregando…':t==='pagar'?'Nenhuma conta neste mês. Adicione abaixo.':t==='receber'?'Nada a receber neste mês.':'Nada para guardar neste mês.'}</p>`}
  $('ct3').innerHTML=[['pagar','Falta pagar'],['receber','Falta receber'],['guardar','Falta guardar']].map(([t,n])=>`<div><span class="mut">${n}</span><span class="num">${ready?R(falta(t,cm)):'…'}</span></div>`).join('');
  let f='';if(cm===T.slice(0,7)&&C.some(c=>!paga(c))){const x=(cfg.open||0)+net()+falta('receber',cm)-falta('guardar',cm)-C.reduce((s,c)=>s+(c.t==='pagar'&&!paga(c)&&c.p!=='c'?c.v:0),0);f=x>=0?`Com tudo pago, recebido e guardado, ficam ${R(x)} no seu saldo.`:`Se tudo acontecer como está aqui, vão faltar ${R(-x)}.`}
  $('cprev').textContent=f;$('cprev').hidden=!f;
@@ -304,21 +308,26 @@ async function marcar(c){const id=pgId(c),nome=c.t==='guardar'?(boxes().find(b=>
  if(c.ok)return write([[c.id,'conta',limpa({...c,ok:false})]]);
  if(rows.has(id)){const t=rows.get(id).dados;await delTx(id);return toast(`${nome}: check retirado e saldo desfeito.`,()=>putTx(id,t))}
  if(c.t==='guardar'&&!nome)return contaDlg(c,'Escolha em qual caixinha guardar.');
- const pg=rows.get(c.id)?doTx(c):null;await putTx(id,pg);
- toast(c.t==='pagar'?`${nome}: ${R(c.v)} pago${c.p==='c'?' no crédito':''}.`:c.t==='receber'?`${nome}: ${R(c.v)} recebido.`:`${R(c.v)} guardados em ${nome}.`,()=>delTx(id))}
-$('v-contas').addEventListener('click',async e=>{const k=e.target.closest('[data-ck]'),i=e.target.closest('[data-ci]');
+ if(c.t==='guardar')return guardarDlg(c,nome);
+ await putTx(id,doTx(c));
+ toast(c.t==='pagar'?`${nome}: ${R(c.v)} pago${c.p==='c'?' no crédito':''}.`:`${nome}: ${R(c.v)} recebido.`,()=>delTx(id))}
+function guardarDlg(c,nome){const id=pgId(c);
+ dlg(`${R(c.v)} em ${nome}`,'<p>Quer colocar esse valor na caixinha agora, ou ele já está lá?</p>','<button class="btn or">Colocar agora</button><button type="button" class="btn gh" id="g-ja">Só registrar</button>',async()=>{await putTx(id,doTx(c));toast(`${R(c.v)} guardados em ${nome}. Saiu do saldo.`,()=>delTx(id))});
+ $('g-ja').onclick=()=>run(async()=>{await write([[c.id,'conta',limpa({...c,ok:true})]]);toast('Registrado. A caixinha não mudou.',()=>write([[c.id,'conta',limpa(c)]]))})}
+$('v-contas').addEventListener('click',async e=>{const z=e.target.closest('[data-voz]'),w=e.target.closest('[data-colar]');if(z)return falar(z.dataset.voz);if(w)return colar(w.dataset.colar);
+ const k=e.target.closest('[data-ck]'),i=e.target.closest('[data-ci]');
  if(i){const c=achar(i.dataset.ci);if(c)contaDlg(c)}
  if(k){const c=achar(k.dataset.ck);if(!c||k.disabled)return;k.disabled=true;try{await marcar(c)}catch(x){toast(fail(x))}k.disabled=false}});
 $('v-contas').addEventListener('submit',async e=>{const f=e.target;if(!f.dataset.t)return;e.preventDefault();const t=f.dataset.t,N=$('qn-'+t),V=$('qv-'+t),n=N.value.trim(),v=cents(V.value);
  if(!n){toast(t==='guardar'?'Escolha a caixinha.':'Escreva o nome.');return N.focus()}if(!v){toast('Digite o valor.');return V.focus()}
- const b=f.querySelector('.ad'),id=novaId(),x={m:cm,t,v,...(t==='guardar'?{b:n}:{n}),...(t==='pagar'?palpite(n):{})};b.disabled=true;
- try{await write([[id,'conta',limpa(x)]]);N.value=V.value='';N.focus()}catch(y){toast(fail(y))}b.disabled=false});
+ const b=f.querySelector('.ad'),id=novaId(),x={m:cm,t,v,...(t==='guardar'?{b:n}:{n}),...(t==='pagar'?palpite(n):{}),ok:t==='guardar'&&gm==='ja'};b.disabled=true;
+ try{await write([[id,'conta',limpa(x)]]);N.value=V.value='';if(x.ok){toast('Registrado. A caixinha não mudou.',()=>write([],[id]));gm='vou';drawGm()}N.focus()}catch(y){toast(fail(y))}b.disabled=false});
 function contaDlg(c,aviso){const T=TP[c.t],pg=paga(c),tx=rows.get(pgId(c))?.dados;
  dlg({pagar:'Conta a pagar',receber:'A receber',guardar:'Guardar na caixinha'}[c.t],
   (c.t==='guardar'?`<label><span>Caixinha</span><select id="x-b"><option value="">Escolha</option>${boxes().map(b=>`<option value="${esc(b.id)}" ${b.id===c.b?'selected':''}>${esc(b.n)}</option>`).join('')}</select></label>`:fld('x-n','Nome',c.n,'maxlength="80"'))+fld('x-v','Valor',raw(valor(c)),mon)
   +(c.t==='pagar'?`<label><span>Tag</span><select id="x-g"><option value="fatura" ${c.fat?'selected':''}>Fatura do cartão</option>${tags().map(g=>`<option value="${esc(g.id)}" ${!c.fat&&g.id===(c.g||'contas')?'selected':''}>${esc(g.n)}</option>`).join('')}</select></label>${paySel(c.fat?{p:'c',bk:c.bk}:c).replace('Como pagou','Como paga, ou cartão da fatura')}`:'')
   +(c.t!=='guardar'?fld('x-d',c.t==='pagar'?'Dia do vencimento (opcional)':'Dia previsto (opcional)',c.dia||'','inputmode="numeric" maxlength="2" placeholder="10"'):'')
-  +(pg?`<p class="mut">Já está ${T[2]}${tx?' em '+df(tx.d,{day:'numeric',month:'long'})+'. Mudar aqui muda também o registro no extrato':''}.</p>`:''),DEL('Apagar')+OK,async()=>{
+  +(pg?`<p class="mut">Já está ${T[2]}${c.ok?', só como registro. O saldo e a caixinha não mudaram':''}${tx?' em '+df(tx.d,{day:'numeric',month:'long'})+'. Mudar aqui muda também o registro no extrato':''}.</p>`:''),DEL('Apagar')+OK,async()=>{
   const v=cents($('x-v').value);if(!v)return 'Digite o valor.';const n=$('x-n')?$('x-n').value.trim():c.n;if($('x-n')&&!n)return 'Escreva o nome.';if($('x-b')&&!$('x-b').value)return 'Escolha a caixinha.';
   const D_=+($('x-d')?.value.replace(/\D/g,'')||0);if(D_>31)return 'O dia vai de 1 a 31.';
   const y={...c,n,v,dia:D_,b:$('x-b')?.value||''};if(c.t==='pagar'){const g=$('x-g').value,p=payVal();if(g==='fatura'&&!p.bk)return 'Escolha o banco dessa fatura.';Object.assign(y,{g,fat:g==='fatura',...p})}
@@ -337,7 +346,7 @@ $('ccp').onclick=()=>{const m=origem();if(!m)return;const ch=c=>c.t+(c.t==='guar
  if(!L.length)return toast('Tudo do mês passado já está aqui.');
  revisar(`Copiar de ${mesN(m,{month:'long'})}`,`Troque os valores que mudaram e desmarque o que não vale para ${mesN(cm,{month:'long'})}. Tudo entra sem check.`,L,'','Copiar para '+mesN(cm,{month:'long'}),async S=>{
   const t0=Date.now(),set=S.map((c,i)=>[novaId(),'conta',limpa({...c,m:cm,ok:false,c:t0+i})]);await write(set);toast(`${set.length} itens copiados.`,()=>write([],set.map(x=>x[0])))})};
-function lerNotas(txt){let t='pagar';const o=[];
+function lerNotas(txt,t='pagar'){const o=[];
  for(let l of txt.normalize('NFC').split(/\n/)){const ok=/[✅☑✔]|\[x\]/iu.test(l);l=l.replace(/[✅☑✔]\uFE0F?|\[x?\]/giu,'').trim();const bul=/^[-–—•*]\s*/.test(l);l=l.replace(/^[-–—•*]\s*/,'').trim();
   const s=norm(l);if(!bul){if(/^(a\s+)?receber\b/.test(s)&&!/\d/.test(s)){t='receber';continue}if(/^(gastos|contas|a pagar|pagar)\b/.test(s)&&(/:/.test(s)||!/\d/.test(s))){t='pagar';continue}if(/^guardar\b/.test(s)&&!/\d/.test(s)){t='guardar';continue}if(/^\d{4}$/.test(s))continue}
   const m=l.match(/(^|\s)(?:R\$\s*)?(\d[\d.,]*)(?=\s|$|\()(?:\s*(?:reais|real))?/i);if(!m||/^=/.test(l))continue;const v=cents(m[2]);if(!v)continue;
@@ -345,12 +354,67 @@ function lerNotas(txt){let t='pagar';const o=[];
   if(t==='pagar'&&/caixinha/.test(s)||t==='guardar'){const b=boxes().find(b=>s.includes(norm(b.n)));x={...x,t:'guardar',b:b?.id||'',n:b?.n||n,obs:b?'':'Depois escolha em qual caixinha'}}else if(t==='pagar')Object.assign(x,palpite(n));
   if(ok)x.obs=TP[x.t][2]==='pago'?'Já pago':TP[x.t][2]==='recebido'?'Já recebido':'Já guardado';o.push(x)}
  const O=['pagar','receber','guardar'];return o.sort((a,b)=>O.indexOf(a.t)-O.indexOf(b.t))}
-$('ccl').onclick=()=>{dlg('Colar do bloco de notas',`<p class="mut">Copie a lista inteira de ${mesN(cm,{month:'long'})} e cole aqui. O painel separa o que é pagar, receber e caixinha, e reconhece o ✅.</p><label><span>Sua lista</span><textarea id="x-t" rows="9" placeholder="- 115,00 TIM ✅&#10;- 70,00 Net&#10;&#10;Receber:&#10;Arthur - 45 reais - uber"></textarea></label>`,'<button class="btn or">Conferir</button>',async()=>{
- const L=lerNotas($('x-t').value);if(!L.length)return 'Não achei nenhum valor nessa lista.';if(L.length>120)return 'A lista é muito grande. Cole um mês por vez.';
- setTimeout(()=>revisar('Confira antes de salvar',`${L.length} itens para ${mesN(cm)}. Corrija o que precisar.`,L,L.some(x=>x.feito)?'<label class="chk"><input type="checkbox" id="x-j" checked><span>Os que têm ✅ já foram acertados antes. Não mexer no meu saldo nem nas caixinhas.</span></label>':'','Salvar no mês',async S=>{
+const oQue={pagar:'a pagar',receber:'a receber',guardar:'para guardar'};
+function conferir(L){setTimeout(()=>revisar('Confere se é isso',`${L.length===1?'1 item':L.length+' itens'} para ${mesN(cm)}. Corrija ou desmarque o que precisar.`,L.map(x=>({...x,obs:[x.obs,x.dia&&'vence dia '+x.dia].filter(Boolean).join(', ')})),L.some(x=>x.feito)?'<label class="chk"><input type="checkbox" id="x-j" checked><span>Os já feitos foram acertados antes. Não mexer no meu saldo nem nas caixinhas.</span></label>':'','Está certo, salvar',async S=>{
   const j=$('x-j')?.checked,t0=Date.now(),set=[],hj=today(),d=cm===hj.slice(0,7)?(j?cm+'-01':hj):cm<hj.slice(0,7)?cm+'-01':hj;
   S.forEach((x,i)=>{const id=novaId(),g=x.t==='guardar',tx=x.feito&&!(g&&(j||!x.b)),c=limpa({...x,m:cm,c:t0+i,ok:x.feito&&!tx&&j});set.push([id,'conta',c]);if(tx)set.push([pgId({id}),'registro',doTx(c,{d,x:!!j,c:t0+i})])});
-  await write(set);toast(`${S.length} itens salvos.`,()=>write([],set.map(x=>x[0])))}),0)})};
+  await write(set);toast(S.length===1?'1 item salvo.':`${S.length} itens salvos.`,()=>write([],set.map(x=>x[0])))}),0)}
+function colar(t){dlg('Colar texto',`<p class="mut">Cole sua lista ${oQue[t]} em ${mesN(cm,{month:'long'})}, um item por linha. O ✅ marca o que já foi feito.</p><label><span>Sua lista</span><textarea id="x-t" rows="8" placeholder="${t==='pagar'?'115,00 TIM ✅&#10;70,00 Internet':'Arthur - 45 reais - uber&#10;Pai - 1000 - advogado ✅'}"></textarea></label>`,'<button class="btn or">Conferir</button>',async()=>{
+ const L=lerNotas($('x-t').value,t);if(!L.length)return 'Não achei nenhum valor nesse texto.';if(L.length>120)return 'A lista é muito grande. Cole um mês por vez.';conferir(L)})}
+
+/* falar: o navegador transcreve, a IA entende (se estiver ligada) ou o próprio painel separa nome e valor */
+const NUM={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,quatorze:14,catorze:14,quinze:15,dezesseis:16,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50,sessenta:60,setenta:70,oitenta:80,noventa:90,cem:100,cento:100,duzentos:200,trezentos:300,quatrocentos:400,quinhentos:500,seiscentos:600,setecentos:700,oitocentos:800,novecentos:900};
+function extenso(txt){const w=txt.split(/(\s+|[,;.!?](?=\s|$))/).filter(x=>x!==''),out=[],word=i=>norm(w[i]||'');let i=0;
+ const prox=k=>{k++;while(k<w.length&&/^\s+$/.test(w[k]))k++;return k};
+ while(i<w.length){let k=i,tot=0,g=0,last=1e9,fim=-1,mil=false,pal=0;
+  for(;;){const x=word(k),n=NUM[x]??(/^\d{1,3}$/.test(x)&&(word(prox(k))==='mil'||mil&&!g)?+x:undefined);
+   if(x==='mil'&&!mil){tot=(g||1)*1000;g=0;last=1e9;mil=true}
+   else if(n!==undefined&&(last===1e9||last>=100&&n<100||last>=20&&last<100&&n<10)){g+=n;last=n}else break;
+   pal++;fim=k;let p=prox(k);if(word(p)==='e'){const q=prox(p),y=word(q);const m=NUM[y]??(/^\d{1,3}$/.test(y)&&mil&&!g?+y:undefined);if(m===undefined)break;p=q}k=p}
+  if(fim>=0&&!(pal===1&&/^uma?$/.test(word(i)))){out.push(String(tot+g));i=fim+1}else{out.push(w[i]);i++}}
+ return out.join('')}
+function ouvir(txt,t){const B=boxes(),L=[];let s=' '+txt.normalize('NFC')+' ',dia=[];
+ const sem=norm(s);if(sem.length===s.length)B.map((b,i)=>[i,norm(b.n)]).sort((a,b)=>b[1].length-a[1].length).forEach(([i,n])=>{for(const v of new Set([n,n.replace(/(\d+)\s*k\b/g,'$1 mil'),n.replace(/\b15\s*k\b/g,'quinze mil')])){let p;while((p=norm(s).indexOf(' '+v+' '))>=0)s=s.slice(0,p)+` §${String.fromCharCode(97+i)}§ `+s.slice(p+v.length+2)}});
+ s=extenso(s).replace(/(\d)\s+mil\b/gi,(_,a)=>a+'000');
+ s=s.replace(/\(?\bparcela\s+(\d+)\s+(?:de|\/)\s+(\d+)\)?|\((\d+)\/(\d+)\)|\b(\d+)\/(\d+)\b/gi,(_,a,b,c,d,e,f)=>` ‹${String.fromCharCode(192+ +(a||c||e))}${String.fromCharCode(192+ +(b||d||f))}› `);
+ s=s.replace(/,?\s*(?:(?:que\s+)?venc\w*\s+)?(?:no\s+|todo\s+)?\bdia\s+(\d{1,2})\b/gi,(_,d)=>{dia.push(+d);return ` ¤${String.fromCharCode(96+dia.length)} `});
+ const V=/(?:R\$\s*)?(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2})(?!\d))?(?:\s*(?:reais|real|contos?|pilas?)(?![a-zà-ú]))?(?:\s+e\s+(\d{1,2})(?:\s+centavos)?(?=\s|$|[,.;]))?/gi;
+ const FEITO=/\b(?:que\s+)?(?:eu\s+)?(?:j[aá]\s+)?(?:est[aá]\s+|t[aá]\s+|foi\s+|foram\s+)?(?:paguei|pag[oa]s?|recebi|recebid[oa]s?|guardei|guardad[oa]s?)(?![a-zà-ú])/i;
+ const limpo=x=>{let a=x.replace(/[¤].|§.§|‹..›/g,' ').replace(FEITO,' ').replace(/\s+/g,' ').trim(),b;do{b=a;a=a.replace(/^(?:[,.;:\s–-]+|(?:e|mais|também|tamb[eé]m|a[ií]|depois|ent[aã]o|tem|tenho|que|eu|vou|preciso|quero|pagar|receber|guardar|anota|anotar|adiciona|coloca|colocar|de|do|da|dos|das|no|na|em|pra|para|pro|o|a|os|as|um|uma|uns|umas|caixinha)(?=\s|$))\s*/i,'').replace(/(?:[,.;:\s–-]+|(?:^|\s)(?:e|mais|é|são|de|do|da|deu|custa|vai|ser|no valor|foi|me|deve|devendo|tem|vai|pagar|por|em|na|no|caixinha))$/i,'').trim()}while(a!==b);return a};
+ const caixa=x=>{const m=x.match(/§(.)§/);return m?B[m[1].charCodeAt(0)-97]:null};
+ const junta=(ant,v,dep)=>{const all=ant+' '+dep,n1=limpo(ant),n2=limpo(dep),pm=all.match(/‹(.)(.)›/),dm=all.match(/¤(.)/);let n=[n1,n2].filter(Boolean).join(', ');n=n?n[0].toUpperCase()+n.slice(1):'';if(pm)n+=` (${pm[1].charCodeAt(0)-192}/${pm[2].charCodeAt(0)-192})`;
+  const x={t,n:n||'Sem nome',v,feito:FEITO.test(all),dia:dm?dia[dm[1].charCodeAt(0)-97]:0};
+  if(t==='guardar'){const b=caixa(all);x.b=b?.id||'';x.n=b?.n||x.n;if(!b)x.obs='Depois escolha em qual caixinha'}else if(t==='pagar')Object.assign(x,palpite(x.n));L.push(x)};
+ for(const p of s.split(/[;\n!?]+|,(?!\d)|\.(?=\s|$)/)){const M=[...p.matchAll(V)].filter(m=>!m.index||!/[\wÀ-ú]/.test(p[m.index-1])).map(m=>({i:m.index,f:m.index+m[0].length,v:cents(m[1]+(m[2]?','+m[2]:''))+(m[3]&&!m[2]?+m[3].padEnd(2,'0')*(1):0)})).filter(m=>m.v);
+  if(!M.length){const u=L[L.length-1],x=limpo(p);if(u){if(FEITO.test(p))u.feito=true;const dm=p.match(/¤(.)/);if(dm)u.dia=dia[dm[1].charCodeAt(0)-97]}else if(x)L.pend=x;continue}
+  if(M.length===1){junta((L.pend||'')+' '+p.slice(0,M[0].i),M[0].v,p.slice(M[0].f));L.pend='';continue}
+  const antes=!!limpo(p.slice(0,M[0].i))||!!caixa(p.slice(0,M[0].i));let de=0;
+  M.forEach((m,k)=>{const nx=M[k+1]?.i??p.length;if(!antes)return junta(k?'':p.slice(0,m.i),m.v,p.slice(m.f,nx));
+   let dep=p.slice(m.f,nx);if(M[k+1]){const g=dep.match(/^\s*(?:(?:(?:que\s+)?(?:eu\s+)?(?:j[aá]\s+)?(?:est[aá]\s+|t[aá]\s+)?(?:paguei|pag[oa]s?|recebi|recebid[oa]|guardei|guardad[oa])(?=\s))|¤.|‹..›|(?:do|da|pelo|pela|por)\s+[^\s§¤‹]+|\s)*/i);dep=g?g[0]:''}
+   junta(p.slice(de,m.i),m.v,dep);de=m.f+dep.length})}
+ L.forEach(x=>{if(x.feito)x.obs=[t==='pagar'?'Já pago':t==='receber'?'Já recebido':'Já guardado',x.obs].filter(Boolean).join('. ')});return [...L]}
+async function entender(txt,t){try{const z=await fetch('/api/perguntar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo:cod,modo:'lista',texto:txt,lista:t,caixinhas:boxes().map(b=>b.n)}),signal:AbortSignal.timeout(15000)}),d=z.ok?await z.json():{};
+  const L=(Array.isArray(d.itens)?d.itens:[]).map(x=>{const v=Math.round(+x.valor*100),n=String(x.nome||'').trim().slice(0,80);if(!(v>0&&v<1e11))return;const b=t==='guardar'&&boxes().find(b=>norm(b.n)===norm(x.caixinha)),k=+x.dia,y={t,n:b?b.n:n||'Sem nome',v,feito:x.feito===true,dia:t!=='guardar'&&k>=1&&k<=31?Math.floor(k):0};
+   if(t==='guardar'){y.b=b?b.id:'';if(!b)y.obs='Depois escolha em qual caixinha'}if(t==='pagar')Object.assign(y,palpite(y.n));if(y.feito)y.obs=[t==='pagar'?'Já pago':t==='receber'?'Já recebido':'Já guardado',y.obs].filter(Boolean).join('. ');return y}).filter(Boolean);
+  if(L.length)return L}catch{}return ouvir(txt,t)}
+let parar=()=>{};D.addEventListener('close',()=>parar());
+function falar(t){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;parar();
+ dlg({pagar:'Falar o que tem a pagar',receber:'Falar o que tem a receber',guardar:'Falar o que vai guardar'}[t],`<p class="mut">Diga o nome e o valor de cada item. Por exemplo: ${{pagar:'“TIM 115 reais, internet 70, fatura do Nubank 300 já paguei”',receber:'“Arthur 45 reais do uber, pai mil reais do advogado”',guardar:'“mil reais no casamento, 500 na emergência já guardei”'}[t]}</p>
+ <button type="button" class="btn or" id="vz"></button><p id="vs" role="status" class="mut"></p><label><span>O que eu entendi (dá para corrigir)</span><textarea id="x-t" rows="5"></textarea></label>`,'<button class="btn">Conferir</button>',async()=>{
+  const x=$('x-t').value.trim();parar();if(!x)return 'Fale ou escreva alguma coisa primeiro.';$('vs').textContent='Entendendo…';const L=await entender(x,t);if($('vs'))$('vs').textContent='';if(!L.length)return 'Não achei nenhum valor. Diga o nome e quanto é.';if(cod)conferir(L)});
+ document.activeElement?.blur();const TX=$('x-t'),BT=$('vz'),ST=$('vs');let on=false,rec=null,vazio=0;
+ const pinta=()=>{BT.innerHTML=ic('mic')+(on?'Parar':TX.value?'Falar mais':'Falar');BT.setAttribute('aria-pressed',on);BT.classList.toggle('on',on)};
+ const semVoz=m=>{on=false;ST.textContent=m;pinta()},TEC='Toque no texto abaixo e use o microfone do teclado.';
+ function sessao(){const base=TX.value.trim();let fala='',erro='';rec=new SR();rec.lang='pt-BR';rec.interimResults=true;rec.continuous=false;const eu=rec;
+  rec.onresult=e=>{if(rec!==eu)return;fala=[...e.results].map(x=>x[0].transcript).join(' ').trim();TX.value=[base,fala].filter(Boolean).join(', ');TX.scrollTop=1e6};
+  rec.onerror=e=>erro=e.error;
+  rec.onend=()=>{if(rec!==eu||!on)return;if(erro==='not-allowed')return semVoz('O microfone está bloqueado. Libere nas permissões do site ou use o microfone do teclado.');if(erro&&erro!=='no-speech'&&erro!=='aborted')return semVoz('A transcrição não funcionou neste navegador. '+TEC);
+   vazio=fala?0:vazio+1;if(vazio>1)return semVoz('Parei de ouvir. Toque em Falar para continuar.');try{sessao()}catch{semVoz(TEC)}};
+  rec.start()}
+ parar=()=>{on=false;const x=rec;rec=null;try{x?.abort()}catch{}};
+ if(!SR){BT.hidden=true;ST.textContent='Este navegador não transcreve sozinho. '+TEC;return}
+ const liga=()=>{on=true;vazio=0;ST.textContent='Ouvindo…';try{sessao()}catch{semVoz(TEC)}pinta()};
+ BT.onclick=()=>{if(on){parar();ST.textContent='';pinta()}else liga()};liga()}
 
 /* IA: a pergunta e um resumo dos números vão para /api/perguntar, que confere o código no banco antes de responder */
 const chat=[];let pens=false;
